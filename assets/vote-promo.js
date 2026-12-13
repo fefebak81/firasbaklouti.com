@@ -3,7 +3,7 @@
   var VOTE_URL = 'https://www.theglobalceoawards.com/vote/n/447077#vote';
   var START = Date.parse('2026-11-29T00:00:00Z');
   var END = Date.parse('2026-12-16T23:59:00Z');
-  var VOTES = 139, UPDATED = '13 Dec';
+  var VOTES = 157, UPDATED = '13 Dec';
   var IMG = '/assets/web/2026-global-ceo-awards-finalist.jpg';
   if (Date.now() > END) return;
 
