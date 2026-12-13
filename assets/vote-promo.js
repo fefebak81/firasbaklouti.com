@@ -66,10 +66,13 @@
       '<p style="font-size:12px;margin:16px 0 0;color:#747780">Winners announced in London on 17 December 2026.</p></div></div>';
     document.body.appendChild(bg);
     requestAnimationFrame(function () { bg.classList.add('on'); });
-    function close() { bg.classList.remove('on'); setTimeout(function () { bg.remove(); }, 350); }
+    function kill() { if (bg.parentNode) bg.parentNode.removeChild(bg); }
+    function close() { bg.style.pointerEvents = 'none'; bg.classList.remove('on'); setTimeout(kill, 350); }
     bg.querySelector('.vp-later').onclick = close;
     bg.onclick = function (e) { if (e.target === bg) close(); };
-    bg.querySelector('.vp-btn').onclick = function () { track('popup'); close(); };
+    bg.querySelector('.vp-btn').addEventListener('click', function () { track('popup'); kill(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    window.addEventListener('pageshow', kill);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) kill(); });
   }, 2500);
 })();
