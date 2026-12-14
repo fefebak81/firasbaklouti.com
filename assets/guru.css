@@ -66,3 +66,4 @@
 .gd-act{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--text)}.gd-act:last-child{border-bottom:0}
 .gd-act i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--bronze-soft);margin-top:6px;box-shadow:0 0 0 4px rgba(210,170,104,.15)}
 .gd-act span{display:block;color:var(--quiet);font-size:12px}
+.guru-card em.soon{display:inline-block;margin-top:8px;font-style:normal;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--bronze-soft)}
