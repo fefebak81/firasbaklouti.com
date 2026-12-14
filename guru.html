@@ -49,6 +49,38 @@
     <div class="guru-cta"><a class="button primary" href="contact.html?topic=guru"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16v12H4z M4 7l8 6 8-6"/></svg>Request a demo</a><a class="button ghost" href="#how"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14 M6 13l6 6 6-6"/></svg>How it works</a></div>
   </div></section>
 
+  <section class="guru-dash-wrap"><div class="container">
+    <div class="guru-dash" aria-label="Guru growth dashboard preview with sample data">
+      <div class="gd-bar">
+        <div class="gd-title"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19h16 M6 16l4-5 3 3 5-7"/></svg>Growth · 2026</div>
+        <div class="gd-pills"><span class="gd-pill on">Year</span><span class="gd-pill">Quarter</span><span class="gd-pill">Month</span><span class="gd-tag">Sample data</span></div>
+      </div>
+      <div class="gd-tiles">
+        <div class="gd-tile"><span>Revenue</span><strong data-count="1840" data-prefix="€" data-suffix="K">€1,840K</strong><em class="up">▲ 32% vs 2025</em></div>
+        <div class="gd-tile"><span>Gross profit</span><strong data-count="612" data-prefix="€" data-suffix="K">€612K</strong><em class="up">▲ 27% vs 2025</em></div>
+        <div class="gd-tile"><span>New clients</span><strong data-count="48">48</strong><em class="up">▲ 41% vs 2025</em></div>
+        <div class="gd-tile"><span>Win rate</span><strong data-count="34" data-suffix="%">34%</strong><em class="up">▲ 6 pts vs 2025</em></div>
+      </div>
+      <div class="gd-main">
+        <figure class="gd-card gd-line">
+          <figcaption><b>Revenue, plan vs fact</b><span class="gd-legend"><i class="lg-fact"></i>Fact <i class="lg-plan"></i>Plan</span></figcaption>
+          <div class="gd-plot" id="gd-line"></div>
+        </figure>
+        <div class="gd-side">
+          <figure class="gd-card gd-gauge">
+            <figcaption><b>Team KPI</b></figcaption>
+            <div class="gd-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="ring-bg"/><circle cx="60" cy="60" r="50" class="ring-fg" pathLength="100" stroke-dasharray="89.6 100"/></svg><strong>112%</strong><span>of target</span></div>
+          </figure>
+          <figure class="gd-card gd-pipe">
+            <figcaption><b>Pipeline by stage</b><span class="gd-sub">€K</span></figcaption>
+            <div id="gd-bars"></div>
+          </figure>
+        </div>
+      </div>
+      <details class="gd-table"><summary>View as table</summary><div id="gd-table"></div></details>
+    </div>
+  </div></section>
+
   <section class="page-section"><div class="container">
     <div class="guru-grid">
       <article class="guru-card"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h4v14H4z M10 5h4v9h-4z M16 5h4v5h-4z"/></svg><h3>Pipeline board</h3><p>Every deal on one board, from first lead to repeat order, using your own stages.</p></article>
@@ -77,5 +109,6 @@
 </main>
 <footer class="footer minimal"><p>© 2026 Firas Baklouti · <a href="https://www.linkedin.com/in/firasbaklouti/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p></footer>
 <script src="script.js"></script>
+<script src="assets/guru-dash.js" defer></script>
 </body>
 </html>
