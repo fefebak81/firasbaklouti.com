@@ -38,6 +38,7 @@
 
   var box = document.createElement('section');
   box.className = 'sub-box';
+  box.id = 'membership';
   box.setAttribute('aria-label', 'Membership');
   box.innerHTML =
     '<p class="eyebrow">Membership</p>' +
@@ -45,7 +46,7 @@
     '<div class="sub-price"><span class="sub-tag">' + TRIAL + ' free</span><strong>' + CUR + PRICE + '</strong><span>per user / month after the trial</span></div>' +
     '<ul class="sub-list">' +
       '<li>New articles on leadership, growth and execution, sent to your inbox</li>' +
-      '<li>Access to the Sales Growth Platform <em>(launching soon, members get early access)</em></li>' +
+      '<li>Access to <a href="guru.html" style="color:var(--bronze-soft,#d2aa68);font-weight:700">Guru</a>, the sales growth platform <em>(launching soon, members get early access)</em></li>' +
       '<li>One licence per user: add your whole team</li>' +
     '</ul>' +
     '<form class="sub-form" action="' + ACTION + '" method="POST">' +
@@ -79,7 +80,7 @@
   function done() {
     var f = box.querySelector('.sub-form'), s = box.querySelector('small');
     var msg = document.createElement('p'); msg.className = 'sub-done'; msg.setAttribute('role', 'status');
-    msg.textContent = 'Thank you, your free month has started. Watch your inbox for new articles and your Sales Growth Platform invitation.';
+    msg.textContent = 'Thank you, your free month has started. Watch your inbox for new articles and your Guru invitation.';
     if (f) f.replaceWith(msg);
     if (s) s.remove();
   }
