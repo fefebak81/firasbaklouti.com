@@ -1,0 +1,16 @@
+/* Guru page: same palette and fonts as the site (style.css :root) */
+.guru .gold{color:var(--bronze-soft)}
+.guru-hero{padding-bottom:40px}.guru-hero h1{max-width:900px}
+.guru-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.guru svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.guru .button svg{margin-right:10px}
+.guru-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.guru-card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px;transition:.22s ease}
+.guru-card:hover{border-color:rgba(184,138,59,.5);transform:translateY(-3px)}
+.guru-card svg{width:30px;height:30px;color:var(--bronze-soft);margin-bottom:18px}
+.guru-card h3{font-size:21px;margin-bottom:10px;color:var(--text)}.guru-card p{font-size:16px}
+.guru-steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:10px}
+.guru-steps li{display:flex;gap:16px}.guru-steps span{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(184,138,59,.6);color:var(--bronze-soft);display:grid;place-items:center;font-weight:800}
+.guru-steps h3{font-size:20px;margin-bottom:6px;color:var(--text)}.guru-steps p{font-size:16px}
+.guru-close{text-align:center;max-width:820px}.guru-close p{margin:18px auto 30px}
+@media(max-width:900px){.guru-grid,.guru-steps{grid-template-columns:1fr}}
