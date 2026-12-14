@@ -1,22 +1,36 @@
-/* Article subscribe box. Sign-ups are emailed to Firas through FormSubmit (same service as the contact form). */
+/* Article membership box: 1 month free, then a per-user monthly fee.
+   Trial sign-ups are emailed to Firas through FormSubmit (same service as the contact form).
+   When a Revolut checkout link exists, set PAY_URL and the button sends people there after signing up. */
 (function () {
   var TO = 'firas.baklouti@gmail.com';
   var ACTION = 'https://formsubmit.co/' + TO;
   var AJAX = 'https://formsubmit.co/ajax/' + TO;
+  var PRICE = 29, CUR = '€', TRIAL = '1 month';
+  var PAY_URL = ''; /* e.g. a Revolut Business payment link */
 
   var css = '' +
     '.sub-box{margin:56px 0 8px;padding:34px 32px;border:1px solid rgba(184,138,59,.38);border-radius:24px;background:linear-gradient(160deg,rgba(184,138,59,.10),rgba(255,255,255,.02))}' +
     '.sub-box .eyebrow{margin-bottom:12px!important;color:var(--bronze-soft,#d2aa68)!important;font-size:12px!important;line-height:1.4!important}' +
-    '.sub-box h2,.sub-box h3{font-family:Manrope,Inter,Arial,sans-serif;font-size:clamp(24px,2.6vw,32px)!important;line-height:1.15;letter-spacing:-.03em;margin:0 0 10px!important;color:var(--text,#f1eee8)}' +
-    '.sub-box p{color:var(--muted,#b5b7bd);font-size:16px!important;line-height:1.6!important;margin:0 0 20px!important}' +
-    '.sub-form{display:flex;gap:10px;flex-wrap:wrap}' +
-    '.sub-form input[type=email]{flex:1;min-width:220px;background:rgba(255,255,255,.04);border:1px solid var(--line,rgba(255,255,255,.11));color:var(--text,#f1eee8);padding:14px 16px;border-radius:999px;font:inherit;font-size:16px}' +
-    '.sub-form input[type=email]:focus{outline:none;border-color:rgba(184,138,59,.75)}' +
-    '.sub-form button{cursor:pointer;min-height:50px}.sub-form button[disabled]{opacity:.6;cursor:wait}' +
-    '.sub-box small{display:block;margin-top:12px;color:var(--quiet,#747780);font-size:13px}' +
+    '.sub-box h3{font-family:Manrope,Inter,Arial,sans-serif;font-size:clamp(24px,2.6vw,32px)!important;line-height:1.15;letter-spacing:-.03em;margin:0 0 10px!important;color:var(--text,#f1eee8)}' +
+    '.sub-box p{color:var(--muted,#b5b7bd);font-size:16px!important;line-height:1.6!important;margin:0 0 18px!important}' +
+    '.sub-price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 16px}' +
+    '.sub-price strong{font-family:Manrope,Inter,Arial,sans-serif;font-size:30px;color:var(--text,#f1eee8);letter-spacing:-.03em}' +
+    '.sub-price span{color:var(--muted,#b5b7bd);font-size:15px}' +
+    '.sub-tag{display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(184,138,59,.18);color:var(--bronze-soft,#d2aa68);font-size:13px;font-weight:800}' +
+    '.sub-list{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px}' +
+    '.sub-list li{color:var(--text,#f1eee8);font-size:15px;line-height:1.5;padding-left:24px;position:relative}' +
+    '.sub-list li:before{content:"✓";position:absolute;left:0;color:var(--bronze-soft,#d2aa68);font-weight:800}' +
+    '.sub-list em{color:var(--quiet,#747780);font-style:normal;font-size:13px}' +
+    '.sub-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}' +
+    '.sub-form input{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line,rgba(255,255,255,.11));color:var(--text,#f1eee8);padding:14px 16px;border-radius:14px;font:inherit;font-size:16px}' +
+    '.sub-form input:focus{outline:none;border-color:rgba(184,138,59,.75)}' +
+    '.sub-seats{display:flex;align-items:center;gap:10px;color:var(--muted,#b5b7bd);font-size:14px}.sub-seats input{width:90px}' +
+    '.sub-total{align-self:center;color:var(--text,#f1eee8);font-size:14px}' +
+    '.sub-form button{grid-column:1/-1;cursor:pointer;min-height:52px}.sub-form button[disabled]{opacity:.6;cursor:wait}' +
+    '.sub-box small{display:block;margin-top:12px;color:var(--quiet,#747780);font-size:13px;line-height:1.5}' +
     '.sub-done{color:var(--bronze-soft,#d2aa68)!important;font-weight:700;margin:0!important}' +
     '.sub-wrap{padding:0 0 90px}' +
-    '@media(max-width:600px){.sub-box{padding:26px 20px}.sub-form button{width:100%}}';
+    '@media(max-width:600px){.sub-box{padding:26px 20px}.sub-form{grid-template-columns:1fr}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   var page = document.title.replace(/\s*\|\s*Firas Baklouti\s*$/, '') || location.pathname;
@@ -24,28 +38,48 @@
 
   var box = document.createElement('section');
   box.className = 'sub-box';
-  box.setAttribute('aria-label', 'Subscribe to new articles');
+  box.setAttribute('aria-label', 'Membership');
   box.innerHTML =
-    '<p class="eyebrow">Stay in the loop</p>' +
-    '<h3>Get new articles by email</h3>' +
-    '<p>Short perspectives on leadership, growth and execution. Leave your email and I will send you new articles when they are published.</p>' +
+    '<p class="eyebrow">Membership</p>' +
+    '<h3>Subscribe for leadership and sales growth</h3>' +
+    '<div class="sub-price"><span class="sub-tag">' + TRIAL + ' free</span><strong>' + CUR + PRICE + '</strong><span>per user / month after the trial</span></div>' +
+    '<ul class="sub-list">' +
+      '<li>New articles on leadership, growth and execution, sent to your inbox</li>' +
+      '<li>Access to the Sales Growth Platform <em>(launching soon, members get early access)</em></li>' +
+      '<li>One licence per user: add your whole team</li>' +
+    '</ul>' +
     '<form class="sub-form" action="' + ACTION + '" method="POST">' +
-      '<input type="hidden" name="_subject" value="New article subscriber">' +
+      '<input type="hidden" name="_subject" value="New membership trial">' +
       '<input type="hidden" name="_template" value="table">' +
       '<input type="hidden" name="_captcha" value="false">' +
       '<input type="hidden" name="_next" value="' + next + '">' +
+      '<input type="hidden" name="Plan" value="">' +
       '<input type="hidden" name="Signed up on" value="">' +
       '<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">' +
-      '<input type="email" name="Email" placeholder="Your email address" autocomplete="email" required aria-label="Your email address">' +
-      '<button class="button primary" type="submit">Subscribe</button>' +
+      '<input type="text" name="Name" placeholder="Your name" autocomplete="name" required aria-label="Your name">' +
+      '<input type="text" name="Company" placeholder="Company" autocomplete="organization" aria-label="Company">' +
+      '<input type="email" name="Email" placeholder="Work email" autocomplete="email" required aria-label="Work email">' +
+      '<label class="sub-seats">Users <input type="number" name="Users" min="1" max="500" value="1" required></label>' +
+      '<p class="sub-total" aria-live="polite"></p>' +
+      '<button class="button primary" type="submit">Start ' + TRIAL + ' free</button>' +
     '</form>' +
-    '<small>No spam. Unsubscribe any time by replying to any email.</small>';
-  box.querySelector('[name="Signed up on"]').value = page;
+    '<small>No payment now. Before your free month ends you will receive a secure Revolut payment link for ' + CUR + PRICE + ' per user per month. Cancel any time before then and pay nothing.</small>';
+
+  var form = box.querySelector('.sub-form');
+  var seats = form.querySelector('[name=Users]'), total = form.querySelector('.sub-total');
+  form.querySelector('[name="Signed up on"]').value = page;
+  function upd() {
+    var n = Math.max(1, Math.min(500, parseInt(seats.value, 10) || 1));
+    total.textContent = 'After the trial: ' + CUR + (n * PRICE) + ' / month';
+    form.querySelector('[name=Plan]').value = TRIAL + ' free, then ' + CUR + PRICE + ' x ' + n + ' users = ' + CUR + (n * PRICE) + '/month';
+    form.querySelector('[name=_subject]').value = 'New membership trial: ' + n + ' user' + (n > 1 ? 's' : '');
+  }
+  seats.addEventListener('input', upd); upd();
 
   function done() {
     var f = box.querySelector('.sub-form'), s = box.querySelector('small');
     var msg = document.createElement('p'); msg.className = 'sub-done'; msg.setAttribute('role', 'status');
-    msg.textContent = 'Thank you, you are subscribed. New articles will come to your inbox.';
+    msg.textContent = 'Thank you, your free month has started. Watch your inbox for new articles and your Sales Growth Platform invitation.';
     if (f) f.replaceWith(msg);
     if (s) s.remove();
   }
@@ -65,15 +99,16 @@
 
   if (/[?&]subscribed=1/.test(location.search)) done();
 
-  var form = box.querySelector('.sub-form');
   form.addEventListener('submit', function (e) {
+    upd();
     if (!window.fetch || !window.FormData) return; /* plain form post */
     e.preventDefault();
     var btn = form.querySelector('button'); btn.disabled = true; btn.textContent = 'Sending…';
     fetch(AJAX, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) !== 'true') throw 0; }); })
       .then(function () {
-        try { if (window.gtag) gtag('event', 'subscribe', { event_label: page }); } catch (x) {}
+        try { if (window.gtag) gtag('event', 'start_trial', { event_label: page, value: Number(seats.value) || 1 }); } catch (x) {}
+        if (PAY_URL) { location.href = PAY_URL; return; }
         done();
       })
       .catch(function () { HTMLFormElement.prototype.submit.call(form); });
