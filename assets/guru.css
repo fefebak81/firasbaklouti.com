@@ -24,7 +24,7 @@
 .gd-tag{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--quiet);border:1px dashed rgba(255,255,255,.18);padding:5px 10px;border-radius:999px;margin-left:6px}
 .gd-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
 .gd-tile{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
-.gd-tile span{display:block;color:var(--muted);font-size:13px}.gd-tile strong{display:block;font-family:Manrope,Inter,sans-serif;font-size:clamp(26px,3vw,36px);letter-spacing:-.03em;color:var(--text);margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.gd-tile span{display:block;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gd-tile strong{display:block;font-family:Manrope,Inter,sans-serif;font-size:clamp(26px,3vw,36px);letter-spacing:-.03em;color:var(--text);margin:4px 0 2px;font-variant-numeric:tabular-nums}
 .gd-tile em{font-style:normal;font-size:13px;font-weight:700}.gd-tile em.up{color:#7fcf9a}
 .gd-main{display:grid;grid-template-columns:1.7fr 1fr;gap:12px}
 .gd-line{display:flex;flex-direction:column}.gd-line .gd-plot{flex:1;display:flex;align-items:center}.gd-line .gd-plot svg{width:100%}

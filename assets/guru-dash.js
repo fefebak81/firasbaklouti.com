@@ -2,13 +2,17 @@
 (() => {
   const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const fact = [110,118,131,128,142,151,149,163,170,181,192,205];
-  const actions = [["Call back","Northwind Logistics","quiet for 7 days"],["Send proposal","Alpine Retail","asked for prices"],["Book demo","Harbor Foods","opened your email twice"],["Ask for referral","Blue Peak Energy","happy new client"]];
+  const actions = [["Call back","Northwind Logistics","quiet for 7 days"],["Send proposal","Alpine Retail","asked for prices"],["Book demo","Harbor Foods","opened your email twice"],["Win back","Blue Peak Energy","orders dropped 40%: churn risk"]];
   const fmt = (v) => "€" + v.toLocaleString("en") + "K";
+
+  // today's next actions (hints)
+  const act = document.getElementById("gd-actions");
+  if (act) act.innerHTML = actions.map(([what, who, why]) => `<div class="gd-act"><i aria-hidden="true"></i><div><b>${what}</b> · ${who}<span>${why}</span></div></div>`).join("");
 
   // line chart
   const host = document.getElementById("gd-line");
   if (host) {
-    const small = host.clientWidth < 500, W = small ? 360 : 640, H = small ? 240 : 260, L = 34, R = 52, T = 14, B = 28, max = 220;
+    const small = host.clientWidth < 500, W = small ? 360 : 640, avail = host.closest('.gd-card').clientHeight - 56, H = small ? 240 : Math.max(260, Math.min(420, Math.round((avail * W) / Math.max(1, host.clientWidth)))), L = 34, R = 52, T = 14, B = 28, max = 220;
     const x = (i) => L + (i * (W - L - R)) / (months.length - 1), y = (v) => T + (1 - v / max) * (H - T - B);
     const path = (a) => a.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join(" ");
     let g = "";
@@ -41,9 +45,6 @@
     }
   }
 
-  // today's next actions (hints)
-  const act = document.getElementById("gd-actions");
-  if (act) act.innerHTML = actions.map(([what, who, why]) => `<div class="gd-act"><i aria-hidden="true"></i><div><b>${what}</b> · ${who}<span>${why}</span></div></div>`).join("");
 
   // table view
   const t = document.getElementById("gd-table");
