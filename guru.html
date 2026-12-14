@@ -12,23 +12,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Guru | Sales performance platform</title>
-  <meta name="description" content="Guru turns pipeline, plans and invoices into one clear view of sales performance, KPIs and fair bonuses.">
+  <meta name="description" content="Guru tells every seller what to do next: lead reminders, a hint for every step and proven tactics, with growth you can see.">
   <link rel="canonical" href="https://firasbaklouti.com/guru.html">
   <meta property="og:title" content="Guru | Sales performance platform">
-  <meta property="og:description" content="One clear view of sales performance, from pipeline to bonus.">
+  <meta property="og:description" content="Know your next move with every lead.">
   <meta property="og:url" content="https://firasbaklouti.com/guru.html">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://firasbaklouti.com/firas.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Guru | Sales performance platform">
-  <meta name="twitter:description" content="One clear view of sales performance, from pipeline to bonus.">
+  <meta name="twitter:description" content="Know your next move with every lead.">
   <meta name="twitter:image" content="https://firasbaklouti.com/firas.png">
   <link rel="icon" href="assets/web/firas-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="assets/guru.css">
+  <link rel="stylesheet" href="assets/guru.css?v=2">
 </head>
 <body>
 <header class="site-header">
@@ -44,8 +44,8 @@
 <main class="guru">
   <section class="page-hero guru-hero"><div class="container">
     <p class="eyebrow">Introducing Guru</p>
-    <h1>Sales performance, <span class="gold">without the spreadsheets.</span></h1>
-    <p>Guru brings your pipeline, plans and invoices together. Every manager sees the same numbers, every seller knows where they stand, and every bonus can be explained.</p>
+    <h1>Know your next move <span class="gold">with every lead.</span></h1>
+    <p>Guru reminds you who to follow up, suggests the next step for every deal and shares the tactics that win. Fewer forgotten leads, more customers.</p>
     <div class="guru-cta"><a class="button primary" href="#plans"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>See plans</a><a class="button ghost" href="contact.html?topic=guru"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16v12H4z M4 7l8 6 8-6"/></svg>Request a demo</a><a class="button ghost" href="#how"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14 M6 13l6 6 6-6"/></svg>How it works</a></div>
   </div></section>
 
@@ -63,18 +63,12 @@
       </div>
       <div class="gd-main">
         <figure class="gd-card gd-line">
-          <figcaption><b>Revenue, plan vs fact</b><span class="gd-legend"><i class="lg-fact"></i>Fact <i class="lg-plan"></i>Plan</span></figcaption>
+          <figcaption><b>Revenue growth</b><span class="gd-sub">€K per month</span></figcaption>
           <div class="gd-plot" id="gd-line"></div>
         </figure>
         <div class="gd-side">
-          <figure class="gd-card gd-gauge">
-            <figcaption><b>Team KPI</b></figcaption>
-            <div class="gd-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="ring-bg"/><circle cx="60" cy="60" r="50" class="ring-fg" pathLength="100" stroke-dasharray="89.6 100"/></svg><strong>112%</strong><span>of target</span></div>
-          </figure>
-          <figure class="gd-card gd-pipe">
-            <figcaption><b>Pipeline by stage</b><span class="gd-sub">€K</span></figcaption>
-            <div id="gd-bars"></div>
-          </figure>
+          <figure class="gd-card gd-gauge"><figcaption><b>Follow-ups on time</b></figcaption><div class="gd-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="ring-bg"/><circle cx="60" cy="60" r="50" class="ring-fg" pathLength="100" stroke-dasharray="92 100"/></svg><strong>92%</strong><span>this month</span></div></figure>
+          <figure class="gd-card gd-pipe"><figcaption><b>Your next actions</b><span class="gd-sub">Today</span></figcaption><div id="gd-actions"></div></figure>
         </div>
       </div>
       <details class="gd-table"><summary>View as table</summary><div id="gd-table"></div></details>
@@ -83,21 +77,21 @@
 
   <section class="page-section"><div class="container">
     <div class="guru-grid">
-      <article class="guru-card"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h4v14H4z M10 5h4v9h-4z M16 5h4v5h-4z"/></svg><h3>Pipeline board</h3><p>Every deal on one board, from first lead to repeat order, using your own stages.</p></article>
-      <article class="guru-card"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19h16 M6 16l4-5 3 3 5-7"/></svg><h3>Plan vs fact</h3><p>Upload ERP and BI exports. Closed months stay closed, and gaps show as gaps, not zeros.</p></article>
-      <article class="guru-card"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 12l4-3"/></svg><h3>KPI scorecards</h3><p>Weighted KPIs with floors and caps set per role, so you see the same score on every screen.</p></article>
-      <article class="guru-card"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18 M16 7H10a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H8"/></svg><h3>Fair bonuses</h3><p>Commission and bonus rules written once and calculated exactly, with every step shown.</p></article>
+      <article class="guru-card"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8 M10 20a2 2 0 0 0 4 0"/></svg><h3>Lead reminders</h3><p>No lead goes quiet. Guru tells you who to call back and when, before the deal cools down.</p></article>
+      <article class="guru-card"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 18h6 M10 21h4 M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3"/></svg><h3>A hint for every step</h3><p>Each deal shows the best next move, from the first call to the second order.</p></article>
+      <article class="guru-card"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8 9.5 8z"/></svg><h3>Tactics that win</h3><p>Short playbooks for openers, objections and closing, ready when you need them.</p></article>
+      <article class="guru-card"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19h16 M6 16l4-5 3 3 5-7"/></svg><h3>Growth you can see</h3><p>One dashboard for revenue, new clients and win rate, so you know what works.</p></article>
       <article class="guru-card"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><h3>Lead finder</h3><p>Find companies that look like your best customers, and know why each one is on the list.</p></article>
-      <article class="guru-card"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><h3>Built for teams</h3><p>Admins see all, heads see their team, and sellers see their own. Each company's data stays its own.</p></article>
+      <article class="guru-card"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><h3>Built for teams</h3><p>Everyone sees what they need, and each company's data stays its own.</p></article>
     </div>
   </div></section>
 
   <section class="page-section" id="how"><div class="container">
     <p class="eyebrow">How it works</p>
     <ol class="guru-steps">
-      <li><span>1</span><div><h3>Set up your company</h3><p>Teams, roles, stages and currency. Your process, not ours.</p></div></li>
-      <li><span>2</span><div><h3>Bring your numbers</h3><p>Plans from your workbook, facts from your ERP or BI export.</p></div></li>
-      <li><span>3</span><div><h3>Run the month</h3><p>Scorecards, bonuses and the pipeline update for everyone at once.</p></div></li>
+      <li><span>1</span><div><h3>Add your leads</h3><p>Import a list or start fresh in minutes.</p></div></li>
+      <li><span>2</span><div><h3>Follow the hints</h3><p>Guru reminds you and suggests the next move.</p></div></li>
+      <li><span>3</span><div><h3>Watch growth</h3><p>See what works, then do more of it.</p></div></li>
     </ol>
   </div></section>
 
@@ -108,24 +102,24 @@
       <article class="plan"><h3>Guru</h3><p class="plan-price"><strong>Free</strong></p><p class="plan-for">See how it works.</p>
         <ul><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>All articles on leadership, growth and execution</li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Guru demo with sample data</li></ul>
         <a class="button ghost" href="#membership" data-plan="guru">Join for free</a></article>
-      <article class="plan featured"><span class="plan-badge">Most popular</span><h3>Guru Plus</h3><p class="plan-price"><strong>€29</strong><span>per user / month</span></p><p class="plan-for">Run your team on one set of numbers.</p>
-        <ul><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Everything in Guru</li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Pipeline board, KPI scorecards, bonus rules</li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Plan vs fact with ERP and BI uploads</li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Lead finder</li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>1 month free</li></ul>
+      <article class="plan featured"><span class="plan-badge">Most popular</span><h3>Guru Plus</h3><p class="plan-price"><strong>€29</strong><span>per user / month</span></p><p class="plan-for">Never lose a lead again.</p>
+        <ul><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Everything in Guru</li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Lead reminders and next-step hints</li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Sales tactics playbooks</li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Growth dashboard</li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Lead finder</li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>1 month free</li></ul>
         <a class="button primary" href="#membership" data-plan="plus">Start 1 month free</a></article>
       <article class="plan"><h3>Guru Ultra</h3><p class="plan-price"><strong>€69</strong><span>per user / month</span></p><p class="plan-for">The tool, plus Firas in your corner.</p>
-        <ul><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Everything in Guru Plus</li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Personal set-up and a dashboard customised to your business</li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Advice on KPIs and bonus design</li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Sales strategy and team structure sessions</li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>1 month free</li></ul>
+        <ul><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Everything in Guru Plus</li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Personal set-up and a dashboard customised to your business</li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Advice on KPIs and sales strategy</li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Team structure sessions</li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>1 month free</li></ul>
         <a class="button ghost" href="#membership" data-plan="ultra">Start 1 month free</a></article>
     </div>
   </div></section>
 
   <section class="page-section"><div class="container guru-close">
     <h2>Built by a sales leader, <span class="gold">for sales leaders.</span></h2>
-    <p>Guru grew out of years of running international sales teams for hardware and software. Every plan includes new articles on leadership, growth and execution.</p>
+    <p>Every plan includes new articles on leadership, growth and execution.</p>
     <a class="button primary" href="#plans"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14 M13 6l6 6-6 6"/></svg>Choose your plan</a>
   </div></section>
 </main>
 <footer class="footer minimal"><p>© 2026 Firas Baklouti · <a href="https://www.linkedin.com/in/firasbaklouti/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p></footer>
 <script src="script.js"></script>
-<script src="assets/guru-dash.js" defer></script>
+<script src="assets/guru-dash.js?v=2" defer></script>
 <script src="/assets/subscribe.js?v=4" defer></script>
 </body>
 </html>
