@@ -6,8 +6,6 @@
   var ACTION = 'https://formsubmit.co/' + TO;
   var AJAX = 'https://formsubmit.co/ajax/' + TO;
   var PRICE = 29, CUR = '€', TRIAL = '1 month';
-  /* Guru plans (owner, 2026-12-14). Prices per user per month after the free month. */
-  var PLANS = { guru: { name: 'Guru', price: 0 }, plus: { name: 'Guru Plus', price: 29 }, ultra: { name: 'Guru Ultra', price: 69 } };
   var PAY_URL = ''; /* e.g. a Revolut Business payment link */
 
   var css = '' +
@@ -26,7 +24,7 @@
     '.sub-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}' +
     '.sub-form input{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line,rgba(255,255,255,.11));color:var(--text,#f1eee8);padding:14px 16px;border-radius:14px;font:inherit;font-size:16px}' +
     '.sub-form input:focus{outline:none;border-color:rgba(184,138,59,.75)}' +
-    '.sub-seats{display:flex;align-items:center;gap:10px;color:var(--muted,#b5b7bd);font-size:14px}.sub-seats input{width:90px}.sub-seats select{background:rgba(255,255,255,.04);border:1px solid var(--line,rgba(255,255,255,.11));color:var(--text,#f1eee8);padding:14px 12px;border-radius:14px;font:inherit;font-size:15px}.sub-seats select option{background:#141518}' +
+    '.sub-seats{display:flex;align-items:center;gap:10px;color:var(--muted,#b5b7bd);font-size:14px}.sub-seats input{width:90px}' +
     '.sub-total{align-self:center;color:var(--text,#f1eee8);font-size:14px}' +
     '.sub-form button{grid-column:1/-1;cursor:pointer;min-height:52px}.sub-form button[disabled]{opacity:.6;cursor:wait}' +
     '.sub-box small{display:block;margin-top:12px;color:var(--quiet,#747780);font-size:13px;line-height:1.5}' +
@@ -40,7 +38,6 @@
 
   var box = document.createElement('section');
   box.className = 'sub-box';
-  box.id = 'membership';
   box.setAttribute('aria-label', 'Membership');
   box.innerHTML =
     '<p class="eyebrow">Membership</p>' +
@@ -48,7 +45,7 @@
     '<div class="sub-price"><span class="sub-tag">' + TRIAL + ' free</span><strong>' + CUR + PRICE + '</strong><span>per user / month after the trial</span></div>' +
     '<ul class="sub-list">' +
       '<li>New articles on leadership, growth and execution, sent to your inbox</li>' +
-      '<li>Access to <a href="guru.html" style="color:var(--bronze-soft,#d2aa68);font-weight:700">Guru</a>, the sales growth platform <em>(launching soon, members get early access)</em></li>' +
+      '<li>Access to the Sales Growth Platform <em>(launching soon, members get early access)</em></li>' +
       '<li>One licence per user: add your whole team</li>' +
     '</ul>' +
     '<form class="sub-form" action="' + ACTION + '" method="POST">' +
@@ -62,43 +59,27 @@
       '<input type="text" name="Name" placeholder="Your name" autocomplete="name" required aria-label="Your name">' +
       '<input type="text" name="Company" placeholder="Company" autocomplete="organization" aria-label="Company">' +
       '<input type="email" name="Email" placeholder="Work email" autocomplete="email" required aria-label="Work email">' +
-      '<label class="sub-seats">Plan <select name="Plan choice" aria-label="Plan"><option value="guru">Guru · free</option><option value="plus" selected>Guru Plus · ' + CUR + '29</option><option value="ultra">Guru Ultra · ' + CUR + '69</option></select></label>' +
       '<label class="sub-seats">Users <input type="number" name="Users" min="1" max="500" value="1" required></label>' +
       '<p class="sub-total" aria-live="polite"></p>' +
       '<button class="button primary" type="submit">Start ' + TRIAL + ' free</button>' +
     '</form>' +
-    '<small>No payment now. Before your free month ends you will receive a secure Revolut payment link for your plan (Guru Plus ' + CUR + '29, Guru Ultra ' + CUR + '69 per user per month). Cancel any time before then and pay nothing.</small>';
+    '<small>No payment now. Before your free month ends you will receive a secure Revolut payment link for ' + CUR + PRICE + ' per user per month. Cancel any time before then and pay nothing.</small>';
 
   var form = box.querySelector('.sub-form');
   var seats = form.querySelector('[name=Users]'), total = form.querySelector('.sub-total');
   form.querySelector('[name="Signed up on"]').value = page;
-  var pick = form.querySelector('[name="Plan choice"]'), btn0 = form.querySelector('button');
   function upd() {
-    var n = Math.max(1, Math.min(500, parseInt(seats.value, 10) || 1)), pl = PLANS[pick.value] || PLANS.plus;
-    var ps = box.querySelector('.sub-price strong'), pt = box.querySelector('.sub-tag'), pr = box.querySelector('.sub-price span:not(.sub-tag)');
-    if (ps) ps.textContent = pl.price ? CUR + pl.price : 'Free';
-    if (pt) pt.style.display = pl.price ? '' : 'none';
-    if (pr) pr.textContent = pl.price ? pl.name + ', per user / month after the trial' : pl.name + ': articles and the Guru demo';
-    if (pl.price === 0) {
-      total.textContent = 'Free: articles and the Guru demo';
-      form.querySelector('[name=Plan]').value = pl.name + ' (free)';
-      btn0.textContent = 'Join for free';
-    } else {
-      total.textContent = 'After the trial: ' + CUR + (n * pl.price) + ' / month';
-      form.querySelector('[name=Plan]').value = pl.name + ': ' + TRIAL + ' free, then ' + CUR + pl.price + ' x ' + n + ' users = ' + CUR + (n * pl.price) + '/month';
-      btn0.textContent = 'Start ' + TRIAL + ' free';
-    }
-    form.querySelector('[name=_subject]').value = 'New ' + pl.name + ' sign-up: ' + n + ' user' + (n > 1 ? 's' : '');
+    var n = Math.max(1, Math.min(500, parseInt(seats.value, 10) || 1));
+    total.textContent = 'After the trial: ' + CUR + (n * PRICE) + ' / month';
+    form.querySelector('[name=Plan]').value = TRIAL + ' free, then ' + CUR + PRICE + ' x ' + n + ' users = ' + CUR + (n * PRICE) + '/month';
+    form.querySelector('[name=_subject]').value = 'New membership trial: ' + n + ' user' + (n > 1 ? 's' : '');
   }
-  pick.addEventListener('change', upd);
-  /* links like <a data-plan="ultra" href="#membership"> pick the plan */
-  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-plan]'); if (a && PLANS[a.getAttribute('data-plan')]) { pick.value = a.getAttribute('data-plan'); upd(); } });
   seats.addEventListener('input', upd); upd();
 
   function done() {
     var f = box.querySelector('.sub-form'), s = box.querySelector('small');
     var msg = document.createElement('p'); msg.className = 'sub-done'; msg.setAttribute('role', 'status');
-    msg.textContent = 'Thank you, your free month has started. Watch your inbox for new articles and your Guru invitation.';
+    msg.textContent = 'Thank you, your free month has started. Watch your inbox for new articles and your Sales Growth Platform invitation.';
     if (f) f.replaceWith(msg);
     if (s) s.remove();
   }
