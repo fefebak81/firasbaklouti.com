@@ -1,4 +1,4 @@
-// Guru dashboard preview. All numbers are SAMPLE data for illustration (EUR thousands).
+// GruGru dashboard preview. All numbers are SAMPLE data for illustration (EUR thousands).
 (() => {
   const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const fact = [110,118,131,128,142,151,149,163,170,181,192,205];
